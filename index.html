@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mines Signal</title>
+<style>
+    body {
+        margin: 0;
+        background: #0a0a0a;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+    }#loginPage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#loginPage h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc;
+}
+
+select, #passcode {
+    padding: 10px;
+    width: 220px;
+    border-radius: 6px;
+    border: none;
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+#loginBtn {
+    padding: 10px 25px;
+    background: #00ffcc;
+    border: none;
+    color: #000;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+#hackPage {
+    display: none;
+    padding: 20px;
+}
+
+.glitch-title {
+    font-size: 45px;
+    font-weight: bold;
+    color: white;
+    position: relative;
+    text-shadow:
+        2px 2px #ff0055,
+        -2px -2px #00fff6;
+    margin-bottom: 20px;
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    grid-gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    background: #1a1a1a;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    transition: 0.3s;
+}
+
+.safe {
+    background: #00ff66;
+    box-shadow: 0 0 15px #00ff66;
+    animation: pop 0.3s ease-in-out;
+}
+
+.safe::after {
+    content: "✔";
+    color: white;
+    font-size: 28px;
+}
+
+.unsafe {
+    background: #ff0033;
+    box-shadow: 0 0 15px #ff0033;
+    animation: explode 0.3s ease-in-out;
+}
+
+.unsafe::after {
+    content: "✖";
+    color: white;
+    font-size: 28px;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5); }
+    100% { transform: scale(1); }
+}
+
+@keyframes explode {
+    0% { transform: scale(1.3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#showBtn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#timer {
+    margin-top: 15px;
+    font-size: 20px;
+    color: #00ffcc;
+}
+
+</style>
+</head>
+<body><div id="loginPage">
+    <h1>Mines Signal</h1><select id="betSite">
+    <option value="">Select Betting Site</option>
+    <option value="1win">1Win</option>
+    <option value="stake">Stake</option>
+    <option value="msport">MSport</option>
+    <option value="sportybet">SportyBet</option>
+</select>
+
+<input id="passcode" type="password" placeholder="Enter Passcode">
+
+<input id="userId" type="text" placeholder="Enter ID" style="padding:10px; width:220px; border-radius:6px; border:none; text-align:center; font-size:18px; margin-bottom:12px;">
+
+<button id="loginBtn">Access</button>
+
+</div><div id="hackPage">
+    <div class="glitch-title">MINES SIGNAL HACK</div><button id="showBtn">Show Safe Mines</button>
+<div id="timer"></div>
+
+<div id="grid"></div>
+
+</div><script>
+    const loginBtn = document.getElementById("loginBtn");
+    const loginPage = document.getElementById("loginPage");
+    const hackPage = document.getElementById("hackPage");
+    const betSite = document.getElementById("betSite");
+
+    loginBtn.onclick = () => {
+        const pass = document.getElementById("passcode").value;
+        const userId = document.getElementById("userId").value;
+        if (!betSite.value) {
+            alert("Please select a betting site!");
+            return;
+        }
+        if (!userId) {
+            alert("Please enter your ID!");
+            return;
+        }
+        if (pass === "66362224") {
+            loginPage.style.display = "none";
+            hackPage.style.display = "block";
+            generateGrid();
+        } else {
+            alert("Wrong Passcode!");
+        }
+    };
+
+    const grid = document.getElementById("grid");
+
+    function generateGrid() {
+        grid.innerHTML = "";
+        for (let i = 1; i <= 25; i++) {
+            let div = document.createElement("div");
+            div.className = "cell";
+            grid.appendChild(div);
+        }
+    }
+
+    function getRandomSafeMines() {
+        let set = new Set();
+        while (set.size < 3) {
+            set.add(Math.floor(Math.random() * 25));
+        }
+        return set;
+    }
+
+    const showBtn = document.getElementById("showBtn");
+    const timer = document.getElementById("timer");
+
+    showBtn.onclick = () => {
+        generateGrid();
+        let safe = getRandomSafeMines();
+        let cells = document.querySelectorAll(".cell");
+
+        cells.forEach((cell, index) => {
+            if (safe.has(index)) {
+                cell.classList.add("safe");
+            } else {
+                cell.classList.add("unsafe");
+            }
+        });
+
+        let timeLeft = 8;
+        timer.innerHTML = "Auto reset in: " + timeLeft + "s";
+
+        let countdown = setInterval(() => {
+            timeLeft--;
+            timer.innerHTML = "Auto reset in: " + timeLeft + "s";
+            if (timeLeft === 0) {
+                clearInterval(countdown);
+                generateGrid();
+                timer.innerHTML = "";
+            }
+        }, 1000);
+    };
+</script></body>
+</html>
